@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shamsul Arifin — AI &amp; Data-Focused Developer</title>
+  <meta name="description" content="Portfolio of Shamsul Arifin — Computer Science with AI student, aspiring Machine Learning Engineer, and freelance web/app builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "obsidian");</script>
+</head>
+<body>
+
+  <!-- ambient background -->
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="math-layer" aria-hidden="true">
+    <span style="top:12%;left:6%">y = Wx + b</span>
+    <span style="top:34%;right:4%">∇L(θ)</span>
+    <span style="top:58%;left:3%">P(y|x)</span>
+    <span style="top:76%;right:8%">σ(z) = 1/(1+e⁻ᶻ)</span>
+    <span style="top:22%;right:22%">argmin θ</span>
+    <span style="top:88%;left:28%">E[X] = Σxᵢpᵢ</span>
+    <span style="top:47%;left:44%">∂L/∂w</span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ══════════ 1 · NAVBAR ══════════ -->
+  <header class="nav-wrap">
+    <nav class="nav glass" id="navbar">
+      <a href="#home" class="nav-logo">
+        <span class="logo-mark">SA</span>
+        <span class="logo-text">Shamsul&nbsp;Arifin</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="theme-menu-wrap">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Choose theme" aria-haspopup="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          </button>
+          <div class="theme-menu glass" id="theme-menu">
+            <button data-set-theme="dark"><span class="swatch"><i style="background:#0B0B0A"></i><i style="background:#D6A84F"></i><i style="background:#ECE1C8"></i></span>Gold Noir</button>
+            <button data-set-theme="light"><span class="swatch"><i style="background:#F3EFE5"></i><i style="background:#A67C2E"></i><i style="background:#1A1712"></i></span>Light</button>
+            <button data-set-theme="olive"><span class="swatch"><i style="background:#070807"></i><i style="background:#A3B18A"></i><i style="background:#DAD7C5"></i></span>Bone &amp; Olive</button>
+            <button data-set-theme="mono"><span class="swatch"><i style="background:#050505"></i><i style="background:#FF4D4D"></i><i style="background:#D6D6D6"></i></span>Mono / Red</button>
+            <button data-set-theme="obsidian"><span class="swatch"><i style="background:#080A09"></i><i style="background:#7CFF9B"></i><i style="background:#B2D0AA"></i></span>Obsidian Green</button>
+          </div>
+        </div>
+        <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14 0 1.55-.02 2.79-.02 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a href="#" class="btn btn-primary btn-sm" download>Download CV</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════ 2 · HERO ══════════ -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-dot"></span>
+            Computer Science with AI · Aspiring Machine Learning Engineer
+          </p>
+          <h1 class="hero-title reveal" data-delay="1">
+            Building <span class="grad-text">Intelligent Systems</span> with Code, Data &amp; <span class="typed-wrap"><span id="typed">Machine Learning</span><span class="caret"></span></span>
+          </h1>
+          <p class="hero-sub reveal" data-delay="2">
+            I’m a Computer Science with Artificial Intelligence student building web apps,
+            dashboards, machine learning projects, APIs, and AI automations that turn data
+            into useful products.
+          </p>
+          <div class="hero-cta reveal" data-delay="3">
+            <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+            <a href="#skills" class="btn btn-glass magnetic">Explore Skills</a>
+            <a href="#contact" class="btn btn-ghost magnetic">Contact Me</a>
+          </div>
+          <div class="hero-badges reveal" data-delay="4">
+            <span class="chip">BSc Computer Science with AI</span>
+            <span class="chip">AWS Certified</span>
+            <span class="chip">React / TypeScript</span>
+            <span class="chip">Python / PyTorch</span>
+            <span class="chip">SQL / Power BI</span>
+            <span class="chip">FastAPI / ML APIs</span>
+          </div>
+        </div>
+
+        <!-- hero ML dashboard -->
+        <div class="hero-visual reveal" data-delay="2">
+          <div class="dash glass tilt" data-tilt-max="6">
+            <div class="dash-reflection"></div>
+            <div class="dash-head">
+              <div class="traffic"><i></i><i></i><i></i></div>
+              <span class="mono dash-title">model_pipeline.ipynb</span>
+              <span class="live-pill"><span class="pulse-dot"></span>live</span>
+            </div>
+
+            <div class="dash-body">
+              <!-- neural net -->
+              <div class="dash-card nn-card">
+                <div class="dash-card-label mono">neural network · y = Wx + b</div>
+                <svg id="nn-svg" viewBox="0 0 300 170" aria-hidden="true"></svg>
+              </div>
+
+              <div class="dash-col">
+                <!-- training chart -->
+                <div class="dash-card chart-card">
+                  <div class="dash-card-label mono">training loss</div>
+                  <svg viewBox="0 0 200 80" class="loss-chart" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lossFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" style="stop-color: rgba(var(--accent-rgb), .35)"/>
+                        <stop offset="100%" style="stop-color: rgba(var(--accent-rgb), 0)"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="loss-area" d="M0,14 C30,18 45,38 70,48 C95,58 120,62 150,66 C170,68 185,69 200,70 L200,80 L0,80 Z" fill="url(#lossFill)"/>
+                    <path class="loss-line" d="M0,14 C30,18 45,38 70,48 C95,58 120,62 150,66 C170,68 185,69 200,70" fill="none"/>
+                  </svg>
+                  <div class="chart-meta mono"><span>epoch 48/50</span><span class="ok">loss 0.041</span></div>
+                </div>
+
+                <!-- status -->
+                <div class="dash-card status-card">
+                  <span class="status-icon">✓</span>
+                  <div>
+                    <div class="status-title">Model Status</div>
+                    <div class="status-sub mono">Training Complete</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- api card -->
+              <div class="dash-card code-card">
+                <div class="dash-card-label mono">POST /predict</div>
+                <pre class="mono"><code><span class="c-k">{</span> "input": <span class="c-s">[0.42, 1.7, …]</span> <span class="c-k">}</span>
+<span class="c-arrow">→</span> <span class="c-k">{</span> "label": <span class="c-s">"stop_sign"</span>,
+    "confidence": <span class="c-n" id="conf-num">0.97</span> <span class="c-k">}</span></code></pre>
+                </div>
+
+              <!-- confidence -->
+              <div class="dash-card conf-card">
+                <div class="dash-card-label mono">prediction confidence</div>
+                <div class="conf-bar"><div class="conf-fill" data-target="97"></div></div>
+                <div class="conf-value mono"><span class="count" data-count="97">0</span>%</div>
+              </div>
+            </div>
+
+            <!-- floating accessory chips -->
+            <div class="float-chip fc-1 glass mono">accuracy <b class="ok">98.2%</b></div>
+            <div class="float-chip fc-2 glass mono">∇L(θ) ↓</div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ══════════ 4 · ABOUT ══════════ -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-eyebrow reveal">About</p>
+        <h2 class="section-title reveal">From apps to analytics to <span class="grad-text">machine learning.</span></h2>
+
+        <div class="about-card glass reveal" data-delay="1">
+          <div class="about-left">
+            <p>
+              I’m studying <strong>Computer Science with Artificial Intelligence</strong> and building my
+              path toward machine learning engineering through practical projects — full-stack
+              development, data analytics, AI automation, and ML deployment.
+            </p>
+            <p>
+              Alongside my degree I work part-time while growing a portfolio and a freelance
+              website business. That balance has taught me discipline, consistency, clear
+              communication, and a real-world understanding of how software actually gets
+              shipped and used.
+            </p>
+            <div class="about-stats">
+              <div class="stat"><span class="stat-num"><span class="count" data-count="6">0</span>+</span><span class="stat-label">Projects Built</span></div>
+              <div class="stat"><span class="stat-num"><span class="count" data-count="6">0</span></span><span class="stat-label">Certifications</span></div>
+              <div class="stat"><span class="stat-num"><span class="count" data-count="10">0</span>+</span><span class="stat-label">Technologies</span></div>
+            </div>
+          </div>
+          <div class="about-right">
+            <div class="info-tile glass-inner"><span class="info-key mono">Name</span><span class="info-val">Shamsul Arifin</span></div>
+            <div class="info-tile glass-inner"><span class="info-key mono">Location</span><span class="info-val">London / Essex, UK</span></div>
+            <div class="info-tile glass-inner"><span class="info-key mono">Focus</span><span class="info-val">Machine Learning Engineering, Data Analytics, Full-Stack Apps</span></div>
+            <div class="info-tile glass-inner"><span class="info-key mono">Currently</span><span class="info-val">CS with AI student + builder of practical AI/data projects</span></div>
+            <div class="info-tile glass-inner"><span class="info-key mono">Open to</span><span class="info-val">Entry-level data roles, AI internships, freelance web/automation projects</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 5 · PROJECTS ══════════ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section-eyebrow reveal">Portfolio</p>
+        <h2 class="section-title reveal">Selected Projects</h2>
+        <p class="section-sub reveal" data-delay="1">Practical projects across machine learning, data analytics, full-stack apps, and AI automation.</p>
+
+        <div class="project-grid">
+
+          <!-- P1 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4">
+            <div class="thumb thumb-edtech">
+              <div class="mini-dash glass-inner">
+                <div class="mini-row"><span class="mini-label mono">Mock Test</span><span class="mini-score ok">86%</span></div>
+                <div class="mini-bars"><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:92%"></i></div>
+                <div class="mini-row"><span class="mini-label mono">🔥 12-day streak</span><span class="mini-pill">Ready&nbsp;✓</span></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="badge">EdTech / Full-Stack App</span>
+              <h3>Pass Theory UK</h3>
+              <p>A modern UK driving theory learning app designed around mock tests, progress tracking, weak-area revision, and future AI-powered recommendations.</p>
+              <div class="chips"><span>React</span><span>TypeScript</span><span>APIs</span><span>Vercel</span><span>Analytics</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">GitHub</a>
+                <a class="btn btn-ghost btn-sm" href="#">Live Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- P2 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4" data-delay="1">
+            <div class="thumb thumb-analytics">
+              <div class="mini-dash glass-inner">
+                <svg viewBox="0 0 180 60" class="mini-line"><path d="M0,45 C25,40 40,25 65,28 C90,31 105,15 130,12 C150,10 165,8 180,6" fill="none"/></svg>
+                <div class="mini-row"><span class="mini-label mono">readiness</span><span class="mini-score">78/100</span></div>
+                <div class="mini-topics"><i style="--w:82%"></i><i style="--w:55%"></i><i style="--w:68%"></i></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="badge">Data Analytics</span>
+              <h3>Learner Performance Analytics Dashboard</h3>
+              <p>A dashboard concept that analyses learner scores, revision behaviour, weak topics, and test readiness using structured data.</p>
+              <div class="chips"><span>Power BI</span><span>SQL</span><span>Excel</span><span>Python</span><span>Pandas</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- P3 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4">
+            <div class="thumb thumb-ml">
+              <div class="mini-dash glass-inner">
+                <div class="mini-row"><span class="sign-swatch">⛔</span>
+                  <div><div class="mini-label mono">prediction</div><div class="mini-score">stop_sign</div></div>
+                  <span class="mini-pill ok">0.97</span>
+                </div>
+                <div class="conf-matrix"><i class="hot"></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i class="hot"></i></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="badge">Machine Learning</span>
+              <h3>Road Sign Recognition Model</h3>
+              <p>A computer vision model that classifies road signs and displays predictions, confidence scores, and evaluation metrics.</p>
+              <div class="chips"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>Matplotlib</span><span>FastAPI</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- P4 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4" data-delay="1">
+            <div class="thumb thumb-chatbot">
+              <div class="mini-dash glass-inner">
+                <div class="bubble user mono">What were sales last week?</div>
+                <div class="bubble bot mono">£4,280 — up <b class="ok">12%</b> ↗</div>
+                <div class="mini-table"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="badge">AI Automation</span>
+              <h3>AI Business Chatbot</h3>
+              <p>An interactive chatbot concept that connects to live business data and answers operational questions automatically.</p>
+              <div class="chips"><span>Python</span><span>FastAPI</span><span>APIs</span><span>React</span><span>AI Automation</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- P5 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4">
+            <div class="thumb thumb-web">
+              <div class="mini-browser glass-inner">
+                <div class="mini-browser-bar"><i></i><i></i><i></i><span class="mono">localbiz.co.uk</span></div>
+                <div class="mini-hero"></div>
+                <div class="mini-cols"><i></i><i></i><i></i></div>
+              </div>
+              <div class="mini-widget glass-inner mono">visits <b class="ok">+34%</b></div>
+            </div>
+            <div class="project-body">
+              <span class="badge">Freelance / Web Development</span>
+              <h3>Local Business Website System</h3>
+              <p>A modern website system for local businesses with responsive pages, strong design, contact forms, and conversion-focused layouts.</p>
+              <div class="chips"><span>React</span><span>TypeScript</span><span>Vercel</span><span>GitHub</span><span>SEO</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">Live Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- P6 -->
+          <article class="project-card glass tilt reveal" data-tilt-max="4" data-delay="1">
+            <div class="thumb thumb-api">
+              <div class="mini-dash glass-inner mono">
+                <div class="api-line"><span class="c-k">POST</span> /predict <span class="mini-pill ok">200</span></div>
+                <div class="api-pipe"><i>data</i>→<i>model</i>→<i>API</i></div>
+                <div class="api-line dim">{"prediction": 0.94}</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="badge">ML Engineering</span>
+              <h3>ML Prediction API</h3>
+              <p>A FastAPI-based machine learning API structure that accepts input data, returns predictions, and demonstrates backend ML deployment thinking.</p>
+              <div class="chips"><span>FastAPI</span><span>Python</span><span>scikit-learn</span><span>REST API</span><span>Deployment</span></div>
+              <div class="project-actions">
+                <a class="btn btn-glass btn-sm" href="#">Case Study</a>
+                <a class="btn btn-ghost btn-sm" href="#">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 6 · TECH STACK ══════════ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="section-eyebrow reveal">Capabilities</p>
+        <h2 class="section-title reveal">Technical Stack</h2>
+
+        <div class="stack-grid">
+          <div class="stack-card glass tilt reveal" data-tilt-max="5">
+            <div class="stack-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 9h18M7 13h4"/></svg>
+            </div>
+            <h3>Frontend &amp; Mobile</h3>
+            <div class="pills"><span>React.js</span><span>React Native</span><span>JavaScript</span><span>TypeScript</span><span>API Integration</span><span>Responsive UI</span></div>
+          </div>
+
+          <div class="stack-card glass tilt reveal" data-tilt-max="5" data-delay="1">
+            <div class="stack-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>
+            </div>
+            <h3>Data Analytics</h3>
+            <div class="pills"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span></div>
+          </div>
+
+          <div class="stack-card glass tilt reveal" data-tilt-max="5" data-delay="2">
+            <div class="stack-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M6.8 10.8 10.2 6.6M6.8 13.2l3.4 4.2M13.8 6.6l3.4 4.2M13.8 17.4l3.4-4.2"/></svg>
+            </div>
+            <h3>Machine Learning &amp; AI</h3>
+            <div class="pills"><span>scikit-learn</span><span>PyTorch</span><span>FastAPI</span><span>Model Evaluation</span><span>AI Workflow Automation</span><span>Responsible AI</span></div>
+          </div>
+
+          <div class="stack-card glass tilt reveal" data-tilt-max="5" data-delay="3">
+            <div class="stack-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4.5 4.5 0 1 1 .7-8.95A6 6 0 0 1 19 10.5 3.75 3.75 0 0 1 18.5 18Z"/><path d="M12 13v5M9.8 15.8 12 18l2.2-2.2"/></svg>
+            </div>
+            <h3>Cloud &amp; Tools</h3>
+            <div class="pills"><span>AWS</span><span>Vercel</span><span>GitHub</span><span>REST APIs</span><span>Deployment</span><span>Scalable Web Apps</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 7 · CERTIFICATIONS ══════════ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <p class="section-eyebrow reveal">Credentials</p>
+        <h2 class="section-title reveal">Certifications</h2>
+
+        <div class="cert-grid">
+          <div class="cert-card glass reveal">
+            <div class="cert-top"><span class="cert-icon aws">☁︎</span><span class="badge">Cloud</span></div>
+            <h3>AWS Solutions Architect Associate</h3>
+            <p class="cert-provider mono">Amazon Web Services</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+          <div class="cert-card glass reveal" data-delay="1">
+            <div class="cert-top"><span class="cert-icon js">{ }</span><span class="badge">Programming</span></div>
+            <h3>JavaScript / TypeScript Certification</h3>
+            <p class="cert-provider mono">Certification Body</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+          <div class="cert-card glass reveal" data-delay="2">
+            <div class="cert-top"><span class="cert-icon ibm">◈</span><span class="badge">AI</span></div>
+            <h3>IBM AI Fundamentals</h3>
+            <p class="cert-provider mono">IBM</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+          <div class="cert-card glass reveal">
+            <div class="cert-top"><span class="cert-icon ms">▦</span><span class="badge">Generative AI</span></div>
+            <h3>Career Essentials in Generative AI</h3>
+            <p class="cert-provider mono">Microsoft &amp; LinkedIn</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+          <div class="cert-card glass reveal" data-delay="1">
+            <div class="cert-top"><span class="cert-icon gc">◉</span><span class="badge">Responsible AI</span></div>
+            <h3>Introduction to Responsible AI</h3>
+            <p class="cert-provider mono">Google Cloud</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+          <div class="cert-card glass reveal" data-delay="2">
+            <div class="cert-top"><span class="cert-icon py">🐍</span><span class="badge">Programming</span></div>
+            <h3>Certified Python Developer</h3>
+            <p class="cert-provider mono">W3Schools</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · ML DIRECTION ══════════ -->
+    <section class="section" id="direction">
+      <div class="container">
+        <p class="section-eyebrow reveal">Trajectory</p>
+        <h2 class="section-title reveal">Direction: <span class="grad-text">Machine Learning Engineering</span></h2>
+
+        <div class="pipeline glass reveal" data-delay="1">
+          <div class="pipe-track">
+            <div class="pipe-node"><span>Data</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>Cleaning</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>Analysis</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>Model</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>API</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>Deployment</span></div><i class="pipe-link"></i>
+            <div class="pipe-node"><span>Product</span></div>
+          </div>
+        </div>
+
+        <p class="direction-text reveal" data-delay="2">
+          My goal is to become a Machine Learning Engineer by combining strong foundations in
+          software development, data analytics, cloud deployment, and practical machine learning projects.
+        </p>
+
+        <div class="direction-cards">
+          <div class="dir-card glass reveal"><span class="mono dir-num">01</span>Data Understanding</div>
+          <div class="dir-card glass reveal" data-delay="1"><span class="mono dir-num">02</span>Model Building</div>
+          <div class="dir-card glass reveal" data-delay="2"><span class="mono dir-num">03</span>API Deployment</div>
+          <div class="dir-card glass reveal" data-delay="3"><span class="mono dir-num">04</span>Product Integration</div>
+          <div class="dir-card glass reveal" data-delay="4"><span class="mono dir-num">05</span>Monitoring &amp; Improvement</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 9 · FREELANCE ══════════ -->
+    <section class="section section-sm" id="freelance">
+      <div class="container">
+        <p class="section-eyebrow reveal">Freelance</p>
+        <h2 class="section-title reveal">Websites &amp; AI Tools for <span class="grad-text">Local Businesses</span></h2>
+        <p class="section-sub reveal" data-delay="1">
+          I also build modern websites, dashboards, and AI-powered tools for local businesses,
+          helping them look better online and understand their business data more clearly.
+        </p>
+
+        <div class="service-grid">
+          <div class="service-card glass reveal"><span class="service-icon">🌐</span>Modern Websites</div>
+          <div class="service-card glass reveal" data-delay="1"><span class="service-icon">🚀</span>Landing Pages</div>
+          <div class="service-card glass reveal" data-delay="2"><span class="service-icon">📅</span>Booking &amp; Contact Systems</div>
+          <div class="service-card glass reveal"><span class="service-icon">📊</span>Power BI / Excel Dashboards</div>
+          <div class="service-card glass reveal" data-delay="1"><span class="service-icon">💬</span>AI FAQ Chatbots</div>
+          <div class="service-card glass reveal" data-delay="2"><span class="service-icon">⚡</span>Business Automation Workflows</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 10 · CONTACT ══════════ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel glass reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <h2 class="contact-title">Let’s build something <span class="grad-text">useful.</span></h2>
+          <p class="contact-sub">
+            I’m open to entry-level data roles, AI internships, freelance websites,
+            automation projects, and collaboration opportunities.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:shamsularifin229@gmail.com" class="btn btn-primary magnetic">Email Me</a>
+            <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-glass magnetic">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-glass magnetic">LinkedIn</a>
+            <a href="#" class="btn btn-ghost magnetic" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ 11 · FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="nav-logo"><span class="logo-mark">SA</span><span class="logo-text">Shamsul Arifin</span></div>
+        <p class="footer-tag mono">AI &amp; Data-Focused Developer</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14 0 1.55-.02 2.79-.02 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.2 8.2h4.6V23H.2V8.2Zm7.6 0h4.4v2h.06c.61-1.16 2.11-2.38 4.35-2.38C21.4 7.82 23 10 23 14.06V23h-4.6v-7.9c0-1.88-.04-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.17V23H8.2V8.2h-.4Z"/></svg>
+        </a>
+        <a href="mailto:shamsularifin229@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Shamsul Arifin. Built with intent.</span>
+      <span class="mono footer-math">P(y|x) · ∇L(θ) · y = Wx + b</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
