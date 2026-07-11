@@ -4,28 +4,21 @@
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ── 0 · Theme system (toggle + picker) ──────── */
+/* ── 0 · Theme system (click to cycle) ───────── */
 const getAccentRGB = () =>
-  getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "214, 168, 79";
+  getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "124, 255, 155";
 let themeAccentRGB = getAccentRGB();
 
 (() => {
   const root = document.documentElement;
   const toggleBtn = document.getElementById("theme-toggle");
-  const menu = document.getElementById("theme-menu");
-  const items = menu ? [...menu.querySelectorAll("[data-set-theme]")] : [];
-
-  function markActive() {
-    const cur = root.getAttribute("data-theme") || "obsidian";
-    items.forEach((b) => b.classList.toggle("active", b.dataset.setTheme === cur));
-  }
+  const CYCLE = ["obsidian", "light", "mono"];
 
   function setTheme(next) {
     const apply = () => {
       root.setAttribute("data-theme", next);
       localStorage.setItem("theme", next);
       themeAccentRGB = getAccentRGB();
-      markActive();
     };
     // seamless crossfade where supported
     if (document.startViewTransition && !prefersReducedMotion) {
@@ -35,28 +28,13 @@ let themeAccentRGB = getAccentRGB();
     }
   }
 
-  if (toggleBtn && menu) {
-    // tap the theme button → theme menu pops up
-    toggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      menu.classList.toggle("open");
-    });
-
-    items.forEach((b) =>
-      b.addEventListener("click", () => {
-        setTheme(b.dataset.setTheme);
-        menu.classList.remove("open");
-      })
-    );
-    document.addEventListener("click", (e) => {
-      if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) menu.classList.remove("open");
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") menu.classList.remove("open");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const cur = root.getAttribute("data-theme");
+      const next = CYCLE[(CYCLE.indexOf(cur) + 1) % CYCLE.length];
+      setTheme(next);
     });
   }
-
-  markActive();
 })();
 
 /* ── 1 · Neural network canvas background ────── */
