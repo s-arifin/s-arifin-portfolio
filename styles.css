@@ -31,6 +31,7 @@
   --font-name: "Archivo", var(--sans);              /* your name in the hero */
   --font-display: "IBM Plex Mono", var(--mono);    /* tagline and "Get In Touch" */
   --font-heading: "Space Grotesk", var(--sans);    /* section, job, project and card titles */
+  --font-intro: "Stalinist One", Arial, sans-serif;
   --font-logo: var(--serif);                       /* "SA" in the header and intro */
   --w-name: 700;
   --w-display: 500;
@@ -892,7 +893,7 @@ button:focus-visible {
 }
 
 /* ---------- Intro ----------
-   1. "SA" draws itself on a sheet of paper.
+   1. The "S" draws itself on a sheet of paper.
    2. A dark frame fills the logo's box.
    3. The frame grows until it covers the screen, which is the page itself.
    4. The intro layer fades away and the hero text comes in. */
@@ -914,13 +915,14 @@ button:focus-visible {
   fill: none;
   stroke: var(--paper-ink);
   stroke-width: 2.5;
+  stroke-linecap: round; /* closes the hairline gap where the outline starts and ends */
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
 .intro-logo__text {
   fill: var(--paper-ink);
-  font: var(--w-logo) 31px var(--font-logo);
-  letter-spacing: 0.02em;
+  /* Stalinist One only has one weight (400), so no bold here */
+  font: 400 42px var(--font-intro);
   opacity: 0;
 }
 
