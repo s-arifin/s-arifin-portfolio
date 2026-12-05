@@ -1,25 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shamsul Arifin — AI &amp; Data-Focused Developer</title>
-  <meta name="description" content="Portfolio of Shamsul Arifin — Computer Science with AI student, aspiring Machine Learning Engineer, and freelance web/app builder." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shamsul Arifin · Computer Science with AI</title>
+  <meta name="description" content="Shamsul Arifin, final-year Computer Science with AI student at the University of Greenwich. Data, maths, machine learning and local open-source models.">
+
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#141518">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Archivo: name · Space Grotesk: titles · IBM Plex Mono: tagline · Source Serif 4: logo · JetBrains Mono: labels -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <script>
+    // Set up the intro and scroll reveals before first paint so nothing flashes.
+    // Both are skipped for people who prefer reduced motion.
     (function () {
-      var t = localStorage.getItem("theme");
-      if (["obsidian", "light", "mono"].indexOf(t) === -1) t = "obsidian";
-      document.documentElement.setAttribute("data-theme", t);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var root = document.documentElement;
+      root.classList.add('is-intro', 'can-reveal');
+      // Safety net: if script.js fails to load, never leave the page hidden.
+      window.__introFallback = setTimeout(function () {
+        root.classList.remove('is-intro', 'is-playing', 'is-filling', 'is-expanding', 'is-revealing', 'can-reveal');
+      }, 5000);
     })();
   </script>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Graph-paper grid behind the whole page; fades out as you scroll -->
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Intro: logo draws in, then a dark frame grows out of it to fill the screen -->
+  <div class="intro" aria-hidden="true">
+    <svg class="intro-logo" viewBox="0 0 88 88" width="88" height="88">
+      <rect class="intro-logo__box" x="1.5" y="1.5" width="85" height="85" rx="12" pathLength="1"/>
+      <text class="intro-logo__text" x="44" y="46" text-anchor="middle" dominant-baseline="central">SA</text>
+    </svg>
+    <div class="intro-frame"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Shamsul Arifin, back to top">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+      </a>
+
+      <div class="nav__links">
+        <ol>
+          <li><a href="#about"><span>01.</span>About</a></li>
+          <li><a href="#experience"><span>02.</span>Experience</a></li>
+          <li><a href="#education"><span>03.</span>Education</a></li>
+          <li><a href="#work"><span>04.</span>Work</a></li>
+          <li><a href="#contact"><span>05.</span>Contact</a></li>
+        </ol>
+        <!-- To use a Google Drive link instead, replace the href below -->
+        <a class="btn-outline" href="Shamsul-Arifin-CV.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span class="menu-toggle__box"><span class="menu-toggle__lines"></span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ol>
+        <li><a href="#about"><span>01.</span>About</a></li>
+        <li><a href="#experience"><span>02.</span>Experience</a></li>
+        <li><a href="#education"><span>03.</span>Education</a></li>
+        <li><a href="#work"><span>04.</span>Work</a></li>
+        <li><a href="#contact"><span>05.</span>Contact</a></li>
+      </ol>
+      <a class="btn-outline btn-outline--lg" href="Shamsul-Arifin-CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </aside>
+
+  <!-- Side rails (wide screens) -->
+  <div class="rail rail--left">
+    <ul>
+      <li>
+        <a href="https://github.com/s-arifin" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/s-arifin/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="rail rail--right">
+    <div class="rail__inner">
+      <a class="rail__email" href="mailto:shamsularifin229@gmail.com">shamsularifin229@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+      <!-- Hero: full width, outside the content column -->
+      <section class="hero" id="hero">
+        <!-- Decoration: a training run, loss going down. Train = solid, validation = dashed. -->
+        <svg class="hero__plot" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+          <path class="plot__val" d="M0 15.4 L17 30.7 L33 51.8 L50 54.4 L67 72.9 L83 77.7 L100 90.2 L117 98.5 L133 107.3 L150 113.9 L167 117.6 L183 120.1 L200 130.5 L217 131.4 L233 139.5 L250 139.5 L267 144.5 L283 147.2 L300 148.9 L317 147.5 L333 148.6 L350 156.5 L367 152.2 L383 159.3 L400 157.8 L417 160.7 L433 162.1 L450 156.1 L467 162.4 L483 160.1 L500 164.1 L517 162.4 L533 161.9 L550 165.4 L567 160.4 L583 161.0 L600 161.3 L617 161.5 L633 161.6 L650 162.8 L667 166.1 L683 167.9 L700 166.5 L717 167.7 L733 168.3 L750 164.5 L767 167.0 L783 163.9 L800 165.5 L817 164.4 L833 167.2 L850 163.3 L867 167.3 L883 166.5 L900 163.3 L917 168.1 L933 165.9 L950 168.9 L967 163.3 L983 165.0 L1000 163.3"/>
+          <path class="plot__train" d="M0 47.0 L17 36.7 L33 69.1 L50 84.0 L67 82.7 L83 97.9 L100 111.7 L117 110.8 L133 118.3 L150 129.1 L167 132.3 L183 138.4 L200 139.9 L217 153.8 L233 155.1 L250 153.0 L267 156.1 L283 168.3 L300 161.3 L317 166.4 L333 161.9 L350 165.2 L367 175.7 L383 171.8 L400 167.7 L417 171.7 L433 173.2 L450 174.8 L467 171.5 L483 172.2 L500 179.1 L517 180.0 L533 174.7 L550 180.8 L567 183.1 L583 181.8 L600 180.6 L617 182.3 L633 175.5 L650 179.9 L667 178.2 L683 176.8 L700 185.6 L717 183.4 L733 180.5 L750 181.2 L767 182.2 L783 184.6 L800 177.2 L817 186.1 L833 183.0 L850 183.2 L867 180.0 L883 177.4 L900 181.6 L917 185.2 L933 182.8 L950 184.0 L967 183.2 L983 182.6 L1000 183.6"/>
+        </svg>
+        <p class="hero__fig" aria-hidden="true">fig. 1 &nbsp;loss vs. steps &nbsp;·&nbsp; θ ← θ − η∇L(θ)</p>
+
+        <div class="hero__inner">
+          <p class="hero__hi"><span class="prompt">$</span> whoami</p>
+          <h1>Shamsul Arifin.</h1>
+          <p class="hero__tagline">Data, maths and local AI.</p>
+          <p class="hero__lead">
+            I'm a final-year Computer Science with AI student at the University of Greenwich.
+            I work with data in Python and SQL, and in my own time I run open-source models
+            locally, making them cheaper and faster to use.
+          </p>
+          <div class="hero__actions">
+            <a class="btn-outline btn-outline--lg" href="#work">View my projects</a>
+          </div>
+          <dl class="hero__meta">
+            <div><dt>based</dt><dd>London, UK</dd></div>
+            <div><dt>graduating</dt><dd>2027</dd></div>
+            <div><dt>runs</dt><dd>Ollama · LM Studio</dd></div>
+          </dl>
+        </div>
+      </section>
+
+    <div class="container">
+      <div id="content">
+
+        <!-- 01. About -->
+        <section class="section" id="about" data-reveal>
+          <h2 class="numbered-heading"><span class="num">01.</span>About Me</h2>
+
+          <div class="about">
+            <div class="about__text">
+              <p>
+                Hi! I'm Shamsul, a final-year Computer Science with AI student at the University
+                of Greenwich, where I averaged 78% in my second year. I enjoy anything that mixes
+                data, maths and code.
+              </p>
+              <p>
+                Most of my own time goes on local AI: running open-source models on my own hardware
+                with <span class="hl">Ollama</span> and <span class="hl">LM Studio</span>, training
+                them, and seeing how much cost and latency I can cut compared with calling a hosted API.
+              </p>
+              <p>
+                I also take on freelance web projects, I'm Vice President of the
+                <span class="hl">AI Builders Society</span> (150+ members), and I'm studying for the
+                AWS Solutions Architect – Associate. Alongside all that, I've worked at Tesco since 2024.
+              </p>
+              <p>Here are a few technologies I've been working with recently:</p>
+              <ul class="tech-list">
+                <li>Python (pandas, NumPy)</li>
+                <li>Ollama</li>
+                <li>SQL</li>
+                <li>LM Studio</li>
+                <li>JavaScript &amp; React</li>
+                <li>Power BI &amp; Excel</li>
+                <li>Java</li>
+                <li>AWS</li>
+              </ul>
+            </div>
+
+            <!-- Photo: drop a file at images/headshot.jpg and it replaces the placeholder -->
+            <div class="about__pic">
+              <div class="about__frame">
+                <figure class="photo photo--portrait">
+                  <img src="images/headshot.jpg" alt="Portrait of Shamsul Arifin" onerror="this.remove()">
+                  <span class="photo__ph">Headshot<br><span>images/headshot.jpg</span></span>
+                </figure>
+              </div>
+              <p class="about__caption">fig. 2 &nbsp;Shamsul Arifin</p>
+            </div>
+          </div>
+
+          <h3 class="subheading">What I'm into</h3>
+          <div class="interests">
+            <article class="interest">
+              <p class="interest__key">local_ai</p>
+              <h4>Open-source models, run locally</h4>
+              <p>Running open-weight models on my own hardware with Ollama and LM Studio instead of
+                paying per request, and finding where a smaller local model is good enough.</p>
+            </article>
+            <article class="interest">
+              <p class="interest__key">efficiency</p>
+              <h4>Cheaper, faster models</h4>
+              <p>Training and fine-tuning on hardware I own, and cutting cost, memory and latency
+                without giving up much quality.</p>
+            </article>
+            <article class="interest">
+              <p class="interest__key">data</p>
+              <h4>Data, analytics and maths</h4>
+              <p>Cleaning, querying and visualising data in Python, SQL and Power BI, plus the
+                calculus and statistics underneath machine learning.</p>
+            </article>
+            <article class="interest">
+              <p class="interest__key">cloud</p>
+              <h4>Cloud, when it makes sense</h4>
+              <p>Learning AWS properly so I can tell when something belongs in the cloud and when
+                it's cheaper to keep it local.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 02. Experience -->
+        <section class="section section--jobs" id="experience" data-reveal>
+          <h2 class="numbered-heading"><span class="num">02.</span>Experience</h2>
+
+          <div class="jobs">
+            <div class="jobs__tabs" role="tablist" aria-label="Places I've worked">
+              <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Freelance</button>
+              <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Practera</button>
+              <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Tesco</button>
+              <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Everyone Active</button>
+              <span class="jobs__highlight" aria-hidden="true"></span>
+            </div>
+
+            <div class="jobs__panels">
+              <div class="jobs__panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+                <h3>Freelance Web Developer <span class="at">@ Independent clients</span></h3>
+                <p class="jobs__range">Project-based</p>
+                <ul class="bullets">
+                  <li>Turn raw client requirements into live web apps, from first brief to deployment.</li>
+                  <li>Use agentic workflows to speed up research, testing and implementation.</li>
+                  <li>Review code quality and security vulnerabilities myself before anything ships.</li>
+                </ul>
+              </div>
+
+              <div class="jobs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
+                <h3>Student Consultant (Internship) <span class="at">@ Practera / Gut Instinct</span></h3>
+                <p class="jobs__range">Oct 2026</p>
+                <ul class="bullets">
+                  <li>Worked in a consulting team on a live industry brief for the brand.</li>
+                  <li>Researched competitors, AI tools and automation opportunities.</li>
+                  <li>Turned the research into practical recommendations.</li>
+                </ul>
+              </div>
+
+              <div class="jobs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+                <h3>Multi-skilled Colleague <span class="at">@ Tesco Extra, Romford</span></h3>
+                <p class="jobs__range">Mar 2024 – Present</p>
+                <ul class="bullets">
+                  <li>Train new staff and support other departments during peak times.</li>
+                  <li>Use retail inventory systems for stock management and replenishment.</li>
+                  <li>Look after customers on a busy shop floor.</li>
+                </ul>
+              </div>
+
+              <div class="jobs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+                <h3>Assistant Swimming Teacher <span class="at">@ Everyone Active</span></h3>
+                <p class="jobs__range">Feb 2025 – Jan 2026</p>
+                <ul class="bullets">
+                  <li>Assisted lessons for children of different abilities.</li>
+                  <li>Taught swimming techniques from scratch.</li>
+                  <li>Built confidence in a safe, supervised environment.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. Education -->
+        <section class="section section--jobs" id="education" data-reveal>
+          <h2 class="numbered-heading"><span class="num">03.</span>Education</h2>
+
+          <article class="edu">
+            <h3>BSc Computer Science with AI <span class="at">@ University of Greenwich</span></h3>
+            <p class="jobs__range">2024 – 2027</p>
+            <ul class="bullets">
+              <li>78% second-year average (First-Class level), now in final year.</li>
+              <li>Modules include Artificial Intelligence, Natural Computing, Data Structures &amp; Algorithms,
+                Advanced Programming (Java), Advanced Calculus, Statistics (R), and Information Security &amp; Networks.</li>
+              <li>Vice President of the AI Builders Society: recruiting members, running and promoting
+                events through Luma, and connecting people around product ideas.</li>
+            </ul>
+          </article>
+
+          <article class="edu">
+            <h3>A-levels and BTEC Level 3 <span class="at">@ Brook Sixth Form</span></h3>
+            <p class="jobs__range">2021 – 2023</p>
+            <ul class="bullets">
+              <li>Mathematics (A-level), Computer Science (A-level), Engineering (BTEC Level 3).</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 04. Work -->
+        <section class="section" id="work">
+          <h2 class="numbered-heading" data-reveal><span class="num">04.</span>Projects</h2>
+
+          <article class="featured" data-reveal>
+            <div class="featured__content">
+              <p class="featured__overline">Featured Project</p>
+              <h3 class="featured__title">Pass Theory UK</h3>
+              <div class="featured__desc">
+                <p>
+                  A learning platform for the DVSA driving theory test. I built it end to end,
+                  including the learning and revision workflows, and worked through the licensing
+                  requirements and legal agreements that come with using official learning materials.
+                </p>
+              </div>
+              <!-- Add the stack here when you're ready, e.g. <ul class="featured__tech"><li>React</li>...</ul> -->
+            </div>
+            <!-- Screenshot: drop a file at images/pass-theory.jpg and it replaces the placeholder -->
+            <figure class="featured__image photo">
+              <img src="images/pass-theory.jpg" alt="Screenshot of the Pass Theory UK web app" onerror="this.remove()">
+              <span class="photo__ph">Project screenshot<br><span>images/pass-theory.jpg</span></span>
+            </figure>
+          </article>
+
+          <article class="featured featured--alt" data-reveal>
+            <div class="featured__content">
+              <p class="featured__overline">University Coursework</p>
+              <h3 class="featured__title">Algorithm Benchmarking</h3>
+              <div class="featured__desc">
+                <p>
+                  Benchmarked algorithms across datasets of different sizes and compared how their
+                  performance scales. Analysed the results in Python and produced
+                  performance-comparison graphs with Matplotlib.
+                </p>
+              </div>
+              <ul class="featured__tech">
+                <li>Python</li>
+                <li>NumPy</li>
+                <li>pandas</li>
+                <li>Matplotlib</li>
+              </ul>
+            </div>
+            <!-- Graph: drop one of your Matplotlib plots at images/benchmark.png -->
+            <figure class="featured__image photo">
+              <img src="images/benchmark.png" alt="Performance comparison graph from the benchmarking coursework" onerror="this.remove()">
+              <span class="photo__ph">Benchmark graph<br><span>images/benchmark.png</span></span>
+            </figure>
+          </article>
+        </section>
+
+        <!-- 05. Contact -->
+        <section class="section contact" id="contact" data-reveal>
+          <p class="contact__overline"><span class="num">05.</span> Say hello</p>
+          <h2 class="contact__title">Get In Touch</h2>
+          <p>
+            Whether it's a role, a project or a question about running models locally,
+            my inbox is open and I'll get back to you.
+          </p>
+          <a class="btn-outline btn-outline--lg" href="mailto:shamsularifin229@gmail.com">Email me</a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="footer__social">
+      <li><a href="https://github.com/s-arifin" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/s-arifin/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:shamsularifin229@gmail.com">Email</a></li>
+    </ul>
+    <p>Designed &amp; built by Shamsul Arifin</p>
+    <p class="footer__credit">Layout inspired by <a href="https://brittanychiang.com" target="_blank" rel="noopener">Brittany Chiang</a></p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
