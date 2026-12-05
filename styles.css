@@ -586,6 +586,7 @@ button:focus-visible {
 /* Photos / placeholders */
 .photo {
   position: relative;
+  isolation: isolate;
   margin: 0;
   overflow: hidden;
   border: 1px dashed var(--ph-border);
@@ -599,6 +600,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 1; /* sits above the placeholder label once it loads */
 }
 .photo__ph {
   position: absolute;
@@ -797,6 +799,42 @@ button:focus-visible {
 }
 .featured--alt .featured__tech { justify-content: flex-end; }
 
+.featured__title a {
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.featured__title a:hover,
+.featured__title a:focus-visible { color: var(--accent); }
+
+.featured__links {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+.featured--alt .featured__links { justify-content: flex-end; }
+.featured__links a {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  margin: -6px;
+  color: var(--soft);
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.featured__links a:hover,
+.featured__links a:focus-visible {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.featured__links svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Contact */
 .contact {
   max-width: 600px;
@@ -993,7 +1031,8 @@ button:focus-visible {
     text-align: left;
   }
   .featured__image { order: -1; }
-  .featured--alt .featured__tech { justify-content: flex-start; }
+  .featured--alt .featured__tech,
+  .featured--alt .featured__links { justify-content: flex-start; }
 
   .footer__social { display: flex; }
 }

@@ -321,26 +321,35 @@
 
           <article class="featured featured--alt" data-reveal>
             <div class="featured__content">
-              <p class="featured__overline">University Coursework</p>
-              <h3 class="featured__title">Algorithm Benchmarking</h3>
+              <p class="featured__overline">University Group Project · COMP1549</p>
+              <h3 class="featured__title">
+                <a href="https://github.com/s-arifin/group-chat" target="_blank" rel="noopener">Group Chat</a>
+              </h3>
               <div class="featured__desc">
                 <p>
-                  Benchmarked algorithms across datasets of different sizes and compared how their
-                  performance scales. Analysed the results in Python and produced
-                  performance-comparison graphs with Matplotlib.
+                  A client-server group chat in Java, built on TCP sockets with a Swing GUI.
+                  I wrote most of the code. Members can message everyone or one person privately,
+                  and see who's online. The first member becomes coordinator; if they leave, the
+                  longest-serving member takes over and the group keeps running. Tested with JUnit
+                  against a real running server.
                 </p>
               </div>
               <ul class="featured__tech">
-                <li>Python</li>
-                <li>NumPy</li>
-                <li>pandas</li>
-                <li>Matplotlib</li>
+                <li>Java</li>
+                <li>TCP sockets</li>
+                <li>Swing</li>
+                <li>Multithreading</li>
+                <li>JUnit 5</li>
               </ul>
+              <div class="featured__links">
+                <a href="https://github.com/s-arifin/group-chat" target="_blank" rel="noopener" aria-label="Group Chat source code on GitHub">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
+              </div>
             </div>
-            <!-- Graph: drop one of your Matplotlib plots at images/benchmark.png -->
             <figure class="featured__image photo">
-              <img src="images/benchmark.png" alt="Performance comparison graph from the benchmarking coursework" onerror="this.remove()">
-              <span class="photo__ph">Benchmark graph<br><span>images/benchmark.png</span></span>
+              <img src="images/group-chat.png" alt="Diagram of the group chat: three clients connected to the chat server, one of them the coordinator, with the message types they send" onerror="this.remove()">
+              <span class="photo__ph">Project diagram<br><span>images/group-chat.png</span></span>
             </figure>
           </article>
         </section>
